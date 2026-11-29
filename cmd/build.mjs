@@ -12,8 +12,9 @@ export function build(options) {
   const posts = compilePosts(options);
   renderPosts(posts, options);
 
-  renderArchive(posts, options);
-  renderRss(posts, options);
+  const catalog = posts.filter((p) => !p.page);
+  renderArchive(catalog, options);
+  renderRss(catalog, options);
   cpSync(options.staticDir, options.outputDir, {
     force: true,
     recursive: true,

@@ -12,7 +12,7 @@ export function build(options) {
   const posts = compilePosts(options);
   renderPosts(posts, options);
 
-  const catalog = posts.filter((p) => !p.page);
+  const catalog = posts.filter((p) => !p.page && !p.draft);
   renderArchive(catalog, options);
   renderRss(catalog, options);
   cpSync(options.staticDir, options.outputDir, {
